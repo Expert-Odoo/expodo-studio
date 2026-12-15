@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.Editor">
+        <div class="o_expodo_studio d-flex flex-column h-100" t-att-class="{'o_es_loading': this.state.loading}">
+            <header class="o_es_navbar d-flex align-items-center gap-2 px-3">
+                <span class="o_es_brand fw-bold me-2"><i class="oi me-2" data-icon="brush"/>Expodo Studio</span>
+                <t t-if="this.state.data">
+                    <span class="o_es_model text-truncate" t-att-title="this.state.data.model">
+                        <t t-out="this.state.data.model_name"/>
+                    </span>
+                    <div class="btn-group ms-3" role="group">
+                        <t t-foreach="this.viewTabs" t-as="tab" t-key="tab.type">
+                            <button type="button" class="btn btn-sm o_es_view_tab"
+                                    t-att-class="tab.type === this.state.data.view_type ? 'btn-light active' : 'btn-outline-light'"
+                                    t-att-data-view-type="tab.type"
+                                    t-on-click="() => this.switchView(tab.type)">
+                                <t t-out="tab.label"/>
+                            </button>
+                        </t>
+                    </div>
+                </t>
+                <div class="flex-grow-1"/>
+                <t t-foreach="this.toolbarItems" t-as="item" t-key="item_index">
+                    <button type="button" class="btn btn-sm btn-outline-light" t-on-click="() => item.onClick(this)">
+                        <i t-if="item.icon" class="oi me-1" t-att-data-icon="item.icon"/><t t-out="item.label"/>
+                    </button>
+                </t>
+                <button type="button" class="btn btn-sm btn-outline-light o_es_btn_menus" t-on-click="this.openMenuEditor">
+                    <i class="oi me-1" data-icon="menu"/>Menus
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-light o_es_btn_new_app" t-on-click="this.openNewApp">
+                    <i class="oi me-1" data-icon="add"/>New app
+                </button>
+                <button t-if="this.state.data and this.state.data.studio_view_id" type="button"
+                        class="btn btn-sm btn-outline-light o_es_btn_reset" t-on-click="this.resetView">
+                    <i class="oi me-1" data-icon="undo"/>Reset view
+                </button>
+                <button type="button" class="btn btn-sm btn-light o_es_btn_close" t-on-click="this.close">
+                    <i class="oi me-1" data-icon="close"/>Close
+                </button>
+            </header>
+
+            <div t-if="!this.state.data" class="o_es_landing flex-grow-1 d-flex align-items-center justify-content-center">
+                <div class="card shadow-sm p-4 text-center" style="max-width: 560px;">
+                    <i class="oi oi-3x text-primary mb-3" data-icon="brush"/>
+                    <h3>Expodo Studio</h3>
+                    <p class="text-muted">
+                        Open a list or a form, then click the brush icon to customize it.
+                        You can also create a new application or edit the menus of the current application.
+                    </p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-primary o_es_btn_new_app" t-on-click="this.openNewApp">
+                            <i class="oi me-1" data-icon="add"/>New app
+                        </button>
+                        <button t-if="this.params.app_id" type="button" class="btn btn-secondary o_es_btn_menus" t-on-click="this.openMenuEditor">
+                            <i class="oi me-1" data-icon="menu"/>Edit menus
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div t-else="" class="d-flex flex-grow-1 overflow-hidden">
+                <aside class="o_es_sidebar d-flex flex-column">
+                    <ul class="nav nav-tabs px-2 pt-2">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link o_es_tab_add" t-att-class="{active: this.state.tab === 'add'}"
+                               t-on-click.prevent="() => this.setTab('add')">Add</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link o_es_tab_properties" t-att-class="{active: this.state.tab === 'properties', disabled: !this.selectedNode}"
+                               t-on-click.prevent="() => this.setTab('properties')">Properties</a>
+                        </li>
+                    </ul>
+                    <div class="o_es_sidebar_body flex-grow-1 overflow-auto p-3" t-ref="this.sidebarRef">
+                        <t t-if="this.state.tab === 'add'">
+                          <t t-if="this.state.data.view_type !== 'search'">
+                            <h6 class="o_es_section_title">New fields</h6>
+                            <p class="small text-muted mb-2">Drag a field type into the view.</p>
+                            <div class="o_es_palette">
+                                <t t-foreach="this.fieldTypes" t-as="ftype" t-key="ftype.type">
+                                    <div class="o_es_palette_item o_es_new_field" 
+                                         t-att-data-type="ftype.type" t-on-pointerdown="(ev) => this.onPointerDown(ev, {kind: 'new', ttype: ftype.type, label: ftype.label})">
+                                        <i class="oi me-2" t-att-data-icon="ftype.icon"/><t t-out="ftype.label"/>
+                                    </div>
+                                </t>
+                                <div class="o_es_palette_item o_es_new_field o_es_new_related"  data-type="related" t-on-pointerdown="(ev) => this.onPointerDown(ev, {kind: 'new', ttype: 'related', label: this.elementLabels.related})">
+                                    <i class="oi me-2" data-icon="share"/>Related field
+                                </div>
+                            </div>
+                          </t>
+                          <p t-else="" class="small text-muted">
+                              Drag an existing field into the searched fields or into the group by options.
+                              Use the Add buttons to create filters and group by options.
+                          </p>
+                            <t t-if="this.state.data.view_type === 'form'">
+                                <h6 class="o_es_section_title mt-3">Layout</h6>
+                                <div class="o_es_palette">
+                                    <div class="o_es_palette_item o_es_new_element"  data-element="separator" t-on-pointerdown="(ev) => this.onPointerDown(ev, {kind: 'element', element: 'separator', label: this.elementLabels.separator})">
+                                        <i class="oi me-2" data-icon="remove"/>Section title
+                                    </div>
+                                    <div class="o_es_palette_item o_es_new_element"  data-element="group" t-on-pointerdown="(ev) => this.onPointerDown(ev, {kind: 'element', element: 'group', label: this.elementLabels.group})">
+                                        <i class="oi me-2" data-icon="view_column"/>Two columns
+                                    </div>
+                                    <div class="o_es_palette_item o_es_new_element"  data-element="notebook" t-on-pointerdown="(ev) => this.onPointerDown(ev, {kind: 'element', element: 'notebook', label: this.elementLabels.notebook})">
+                                        <i class="oi me-2" data-icon="folder"/>Tabs
+                                    </div>
+                                </div>
+                            </t>
+                            <h6 class="o_es_section_title mt-3">Existing fields</h6>
+                            <input type="search" class="form-control form-control-sm mb-2 o_es_field_filter"
+                                   placeholder="Search a field..."
+                                   t-model.proxy="this.state.fieldFilter"/>
+                            <div class="o_es_existing_fields">
+                                <t t-foreach="this.existingFields" t-as="field" t-key="field.name">
+                                    <div class="o_es_palette_item o_es_existing_field" 
+                                         t-att-data-field="field.name" t-att-title="field.name" t-on-pointerdown="(ev) => this.onPointerDown(ev, {kind: 'existing', field: field.name, label: field.string})">
+                                        <span class="text-truncate"><t t-out="field.string"/></span>
+                                        <small class="text-muted ms-auto ps-2"><t t-out="field.type"/></small>
+                                    </div>
+                                </t>
+                                <t t-if="!this.existingFields.length">
+                                    <p t-if="this.state.fieldFilter.trim()" class="small text-muted">No field matches this search.</p>
+                                    <p t-else="" class="small text-muted">All the fields are already in the view.</p>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-elif="this.selectedNode">
+                            <PropertiesPanel t-key="this.state.selectedKey + '_' + this.state.version"
+                                             editor="this" node="this.selectedNode" field="this.selectedField"/>
+                        </t>
+                    </div>
+                    <div class="o_es_sidebar_footer border-top p-2 small">
+                        <label class="form-check mb-0">
+                            <input type="checkbox" class="form-check-input o_es_show_invisible" t-model.proxy="this.state.showInvisible"/>
+                            <span class="form-check-label">Show hidden elements</span>
+                        </label>
+                    </div>
+                </aside>
+                <main class="o_es_main flex-grow-1 overflow-auto p-4">
+                    <t t-if="this.Canvas">
+                        <t t-component="this.Canvas" editor="this" t-key="this.state.data.view_type"/>
+                    </t>
+                </main>
+            </div>
+        </div>
+    </t>
+
+</templates>

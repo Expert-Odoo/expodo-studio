@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.SearchItem">
+        <div t-att-class="this.nodeClass(node, 'o_es_search_item d-flex align-items-center')"
+             t-att-data-name="node.attrs.name"
+             t-on-click.stop="() => this.editor.select(node)"
+             t-on-pointerdown="(ev) => this.onNodePointerDown(ev, node)"
+             t-att-data-es-drop="node.key" data-es-axis="y">
+            <i class="oi text-muted me-2" data-icon="drag_indicator"/>
+            <span class="text-truncate" t-out="node.tag === 'field' ? this.label(node) : this.filterLabel(node)"/>
+            <t t-call="expodo_studio.NodeBadges"/>
+        </div>
+    </t>
+
+    <t t-name="expodo_studio.SearchSection">
+        <div class="col-lg-4">
+            <div t-attf-class="card h-100 o_es_search_section o_es_search_{{section}} {{this.sectionDropClass(section)}}"
+                 t-attf-data-es-drop="section_{{section}}">
+                <div class="card-header d-flex align-items-center">
+                    <i class="oi me-2" t-att-data-icon="icon"/><strong t-out="title"/>
+                    <button t-if="section !== 'fields'" type="button"
+                            t-attf-class="btn btn-sm btn-link ms-auto o_es_add_{{section}}"
+                            t-on-click="() => this.addFilter(section === 'groupby' ? 'groupby' : 'filter')">
+                        <i class="oi me-1" data-icon="add"/>Add
+                    </button>
+                </div>
+                <div class="card-body p-2">
+                    <t t-foreach="this.nodesOf(section)" t-as="node" t-key="node.key">
+                        <t t-call="expodo_studio.SearchItem"/>
+                    </t>
+                    <p class="small text-muted mb-0 mt-2" t-out="hint"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="expodo_studio.SearchCanvas">
+        <div class="o_es_search_canvas">
+            <div class="o_es_searchbar mb-3">
+                <i class="oi me-2" data-icon="search"/><span class="text-muted">Search...</span>
+            </div>
+            <div class="row g-3">
+                <t t-call="expodo_studio.SearchSection"
+                   section="'fields'"
+                   icon="'search'"
+                   title.translate="Searched fields"
+                   hint.translate="Drag an existing field here to search in it."/>
+                <t t-call="expodo_studio.SearchSection"
+                   section="'filters'"
+                   icon="'filter_alt'"
+                   title.translate="Filters"
+                   hint.translate="Click Add to create a filter on a condition."/>
+                <t t-call="expodo_studio.SearchSection"
+                   section="'groupby'"
+                   icon="'menu'"
+                   title.translate="Group by"
+                   hint.translate="Drag a stored field here, or click Add."/>
+            </div>
+        </div>
+    </t>
+
+</templates>

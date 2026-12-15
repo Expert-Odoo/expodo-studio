@@ -1,0 +1,1280 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* expodo_studio
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20260324\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 18:56+0000\n"
+"PO-Revision-Date: 2026-12-14 18:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid ""
+"%s record(s) use an option you removed. Their value will be emptied. "
+"Continue?"
+msgstr ""
+"%s enregistrement(s) utilisent une option supprimée. Leur valeur sera vidée."
+" Continuer ?"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "(record.name or '').upper()"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "A field cannot be placed here."
+msgstr "Un champ ne peut pas être placé ici."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid ""
+"A related field shows the value of another field, its definition follows the"
+" source field."
+msgstr ""
+"Un champ lié affiche la valeur d'un autre champ, sa définition suit celle du"
+" champ source."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "A selection field needs at least one option."
+msgstr "Un champ de sélection doit avoir au moins une option."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "A tab must be added in a notebook."
+msgstr "Un onglet doit être ajouté dans un bloc d'onglets."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Add"
+msgstr "Ajouter"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.xml:0
+msgid "Add a tab"
+msgstr "Ajouter un onglet"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Add an option"
+msgstr "Ajouter une option"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+msgid "Add at least one option."
+msgstr "Ajoutez au moins une option."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid ""
+"All the changes made with Expodo Studio on this view will be removed. The "
+"custom fields are kept. Continue?"
+msgstr ""
+"Toutes les modifications faites avec Expodo Studio sur cette vue seront "
+"supprimées. Les champs personnalisés sont conservés. Continuer ?"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "All the fields are already in the view."
+msgstr "Tous les champs sont déjà dans la vue."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Always required"
+msgstr "Toujours obligatoire"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "An element cannot be placed inside a field."
+msgstr "Un élément ne peut pas être placé dans un champ."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "Application name"
+msgstr "Nom de l'application"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.js:0
+#: code:addons/expodo_studio/static/src/editor/list_canvas.js:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Button"
+msgstr "Bouton"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.xml:0
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.js:0
+msgid "Chatter"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Checkbox"
+msgstr "Case à cocher"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid ""
+"Choose a field reached through a relation, for example partner_id.email."
+msgstr ""
+"Choisissez un champ atteint par une relation, par exemple partner_id.email."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+msgid "Choose a field reached through a relation."
+msgstr "Choisissez un champ atteint par une relation."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.js:0
+msgid "Choose a field."
+msgstr "Choisissez un champ."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.xml:0
+msgid "Choose a field..."
+msgstr "Choisir un champ..."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+msgid "Choose the related model."
+msgstr "Choisissez le modèle lié."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Click Add to create a filter on a condition."
+msgstr "Cliquez sur Ajouter pour créer un filtre sur une condition."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Close"
+msgstr "Fermer"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "Color"
+msgstr "Couleur"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Computed (formula)"
+msgstr "Calculé (formule)"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Computed field"
+msgstr "Champ calculé"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Condition:"
+msgstr "Condition :"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.xml:0
+msgid "Conditional display or behaviour"
+msgstr "Affichage ou comportement conditionnel"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+msgid "Contact"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.xml:0
+msgid "Create"
+msgstr "Créer"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "Create the application"
+msgstr "Créer l'application"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Date"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Date and time"
+msgstr "Date et heure"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Decimal"
+msgstr "Décimal"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Delete"
+msgstr "Supprimer"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Dependencies"
+msgstr "Dépendances"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Detected automatically"
+msgstr "Détectées automatiquement"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Detected automatically from the formula"
+msgstr "Détectées automatiquement à partir de la formule"
+
+#. module: expodo_studio
+#: model:ir.model.fields,field_description:expodo_studio.field_expodo_studio__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Domain"
+msgstr "Domaine"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Drag a field type into the view."
+msgstr "Glissez un type de champ dans la vue."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+msgid ""
+"Drag a menu above or below another one to reorder it, or onto its middle to put it inside.\n"
+"                    Menus created with Expodo Studio are deleted, the others are archived."
+msgstr ""
+"Glissez un menu au-dessus ou en dessous d'un autre pour le réordonner, ou "
+"sur son milieu pour l'y placer. Les menus créés avec Expodo Studio sont "
+"supprimés, les autres sont archivés."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Drag a stored field here, or click Add."
+msgstr "Glissez un champ stocké ici, ou cliquez sur Ajouter."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Drag an existing field here to search in it."
+msgstr "Glissez un champ existant ici pour pouvoir y chercher."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid ""
+"Drag an existing field into the searched fields or into the group by options.\n"
+"                              Use the Add buttons to create filters and group by options."
+msgstr ""
+"Glissez un champ existant dans les champs recherchés ou dans les "
+"regroupements. Utilisez les boutons Ajouter pour créer des filtres et des "
+"regroupements."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/list_canvas.xml:0
+msgid "Drag fields here to add columns."
+msgstr "Glissez des champs ici pour ajouter des colonnes."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+msgid "Drag to move"
+msgstr "Glisser pour déplacer"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.xml:0
+msgid "Drop here"
+msgstr "Déposer ici"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Edit menus"
+msgstr "Modifier les menus"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Edit the domain"
+msgstr "Modifier le domaine"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "Equipment"
+msgstr "Équipement"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Existing fields"
+msgstr "Champs existants"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+#: code:addons/expodo_studio/static/src/systray/studio_systray.js:0
+#: code:addons/expodo_studio/static/src/systray/studio_systray.xml:0
+#: model:ir.model,name:expodo_studio.model_expodo_studio
+msgid "Expodo Studio"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/systray/studio_systray.xml:0
+msgid "Expodo Studio: customize this screen"
+msgstr "Expodo Studio : personnaliser cet écran"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Field definition"
+msgstr "Définition du champ"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Field label"
+msgstr "Libellé du champ"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid "Field saved."
+msgstr "Champ enregistré."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Field to show"
+msgstr "Champ à afficher"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+#: code:addons/expodo_studio/static/src/editor/search_canvas.js:0
+msgid "Filter"
+msgstr "Filtre"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Filter domain"
+msgstr "Domaine du filtre"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Filters"
+msgstr "Filtres"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Filters can only be added to a search view."
+msgstr "Les filtres ne peuvent être ajoutés qu'à une vue de recherche."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.js:0
+msgid "Form"
+msgstr "Formulaire"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Formula"
+msgstr "Formule"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Group"
+msgstr "Groupe"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Group by"
+msgstr "Regrouper par"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.xml:0
+msgid "Group records by"
+msgstr "Regrouper les enregistrements par"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Grouping:"
+msgstr "Regroupement :"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Help"
+msgstr "Aide"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Hidden"
+msgstr "Masqué"
+
+#. module: expodo_studio
+#: model:ir.model.fields,field_description:expodo_studio.field_expodo_studio__id
+msgid "ID"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "In this view"
+msgstr "Dans cette vue"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Integer"
+msgstr "Entier"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Invalid color."
+msgstr "Couleur invalide."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Invalid menu tree."
+msgstr "Arborescence de menus invalide."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Invalid position."
+msgstr "Position invalide."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Label"
+msgstr "Libellé"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Layout"
+msgstr "Mise en page"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Layout elements are only available in forms."
+msgstr ""
+"Les éléments de mise en page ne sont disponibles que dans les formulaires."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/list_canvas.js:0
+msgid "List"
+msgstr "Liste"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "Machine"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Many2one"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Menus"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.js:0
+msgid "Menus saved."
+msgstr "Menus enregistrés."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Move down"
+msgstr "Descendre"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Move up"
+msgstr "Monter"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Multiline text"
+msgstr "Texte long"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Must start with x_. Leave as is to use the suggestion."
+msgstr "Doit commencer par x_. Laissez tel quel pour utiliser la suggestion."
+
+#. module: expodo_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+msgid "Name"
+msgstr "Nom"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "Name of a record"
+msgstr "Nom d'un enregistrement"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "New app"
+msgstr "Nouvelle application"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid "New application"
+msgstr "Nouvelle application"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+msgid "New field: %s"
+msgstr "Nouveau champ : %s"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "New fields"
+msgstr "Nouveaux champs"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.js:0
+msgid "New filter"
+msgstr "Nouveau filtre"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.js:0
+msgid "New group by"
+msgstr "Nouveau regroupement"
+
+#. module: expodo_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+msgid "New menu"
+msgstr "Nouveau menu"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+msgid "New related field"
+msgstr "Nouveau champ lié"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "New section"
+msgstr "Nouvelle section"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "New tab"
+msgstr "Nouvel onglet"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "No"
+msgstr "Non"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "No field matches this search."
+msgstr "Aucun champ ne correspond à cette recherche."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Only administrators can use Expodo Studio."
+msgstr "Seuls les administrateurs peuvent utiliser Expodo Studio."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Only custom fields can be edited here."
+msgstr "Seuls les champs personnalisés peuvent être modifiés ici."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid ""
+"Open a list or a form, then click the brush icon to customize it.\n"
+"                        You can also create a new application or edit the menus of the current application."
+msgstr ""
+"Ouvrez une liste ou un formulaire, puis cliquez sur l'icône pinceau pour le "
+"personnaliser. Vous pouvez aussi créer une nouvelle application ou modifier "
+"les menus de l'application en cours."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid "Open an application first to edit its menus."
+msgstr "Ouvrez d'abord une application pour modifier ses menus."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+msgid "Opens the model (optional)"
+msgstr "Ouvre le modèle (facultatif)"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Optional column"
+msgstr "Colonne optionnelle"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Options"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid ""
+"Pick a relation then the field to show, for example the email of the "
+"customer."
+msgstr ""
+"Choisissez une relation puis le champ à afficher, par exemple l'e-mail du "
+"client."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Placeholder"
+msgstr "Texte indicatif"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Please choose a valid related model."
+msgstr "Veuillez choisir un modèle lié valide."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Properties"
+msgstr "Propriétés"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Python expression evaluated for each record. Use"
+msgstr "Expression Python évaluée pour chaque enregistrement. Utilisez"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Read only"
+msgstr "Lecture seule"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.xml:0
+msgid "Records to show"
+msgstr "Enregistrements à afficher"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Related field"
+msgstr "Champ lié"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Related field: %s"
+msgstr "Champ lié : %s"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Related fields of this type are not supported."
+msgstr "Les champs liés de ce type ne sont pas pris en charge."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Related model"
+msgstr "Modèle lié"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid "Remove"
+msgstr "Supprimer"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Remove from the view"
+msgstr "Retirer de la vue"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid "Remove options"
+msgstr "Supprimer des options"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Required"
+msgstr "Obligatoire"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid "Reset this view"
+msgstr "Réinitialiser cette vue"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Reset view"
+msgstr "Réinitialiser la vue"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.xml:0
+msgid "Save"
+msgstr "Enregistrer"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Save the field"
+msgstr "Enregistrer le champ"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/search_canvas.js:0
+msgid "Search"
+msgstr "Recherche"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Search a field..."
+msgstr "Rechercher un champ..."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Search..."
+msgstr "Rechercher..."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/search_canvas.xml:0
+msgid "Searched fields"
+msgstr "Champs recherchés"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Section title"
+msgstr "Titre de section"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Selection"
+msgstr "Sélection"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Show hidden elements"
+msgstr "Afficher les éléments masqués"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid ""
+"Standard field: its definition cannot be changed, but its display in this "
+"view can."
+msgstr ""
+"Champ standard : sa définition ne peut pas être modifiée, mais son affichage"
+" dans cette vue oui."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Store in the database (allows sorting, grouping and searching)"
+msgstr "Stocker en base (permet de trier, regrouper et rechercher)"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Tab"
+msgstr "Onglet"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.js:0
+msgid "Tabs"
+msgstr "Onglets"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Technical name"
+msgstr "Nom technique"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/core/field_types.js:0
+msgid "Text"
+msgstr "Texte"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.js:0
+msgid "The application has been created."
+msgstr "L'application a été créée."
+
+#. module: expodo_studio
+#. odoo-javascript
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.js:0
+msgid "The application name is required."
+msgstr "Le nom de l'application est obligatoire."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The attribute %s cannot be edited."
+msgstr "L'attribut %s ne peut pas être modifié."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The field %(field)s of %(path)s is not a relation."
+msgstr "Le champ %(field)s de %(path)s n'est pas une relation."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The field %s already exists."
+msgstr "Le champ %s existe déjà."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The field %s does not exist."
+msgstr "Le champ %s n'existe pas."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+msgid "The field has been created."
+msgstr "Le champ a été créé."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The field label is required."
+msgstr "Le libellé du champ est obligatoire."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The filter label is required."
+msgstr "Le libellé du filtre est obligatoire."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid ""
+"The formula cannot be computed:\n"
+"%s"
+msgstr ""
+"La formule ne peut pas être calculée :\n"
+"%s"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The formula is not valid: %(error)s (column %(column)s)."
+msgstr "La formule n'est pas valide : %(error)s (colonne %(column)s)."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+msgid "The formula is required."
+msgstr "La formule est obligatoire."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The formula must fit on one line."
+msgstr "La formule doit tenir sur une seule ligne."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The formula of a computed field is required."
+msgstr "La formule d'un champ calculé est obligatoire."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The formula uses a field that does not exist: %s"
+msgstr "La formule utilise un champ qui n'existe pas : %s"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+#: code:addons/expodo_studio/static/src/dialogs/filter_dialog.js:0
+msgid "The label is required."
+msgstr "Le libellé est obligatoire."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The model %s cannot be customized."
+msgstr "Le modèle %s ne peut pas être personnalisé."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The model %s does not exist."
+msgstr "Le modèle %s n'existe pas."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The root of the view cannot be moved."
+msgstr "La racine de la vue ne peut pas être déplacée."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid ""
+"The technical name must start with x_ and contain only lowercase letters, "
+"digits and underscores."
+msgstr ""
+"Le nom technique doit commencer par x_ et ne contenir que des minuscules, "
+"des chiffres et des tirets bas."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "The view has changed, please reload the editor."
+msgstr "La vue a changé, veuillez recharger l'éditeur."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "This application does not exist."
+msgstr "Cette application n'existe pas."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid ""
+"This change would make the view invalid:\n"
+"%s"
+msgstr ""
+"Cette modification rendrait la vue invalide :\n"
+"%s"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "This element cannot be placed here."
+msgstr "Cet élément ne peut pas être placé ici."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "This field cannot be used to group records."
+msgstr "Ce champ ne peut pas servir à regrouper les enregistrements."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "This field type cannot be computed."
+msgstr "Ce type de champ ne peut pas être calculé."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "This field type is not supported."
+msgstr "Ce type de champ n'est pas pris en charge."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "This menu does not belong to the application."
+msgstr "Ce menu n'appartient pas à l'application."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "This view type cannot be edited."
+msgstr "Ce type de vue ne peut pas être modifié."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Tooltip"
+msgstr "Infobulle"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/editor.js:0
+#: code:addons/expodo_studio/static/src/editor/editor.xml:0
+msgid "Two columns"
+msgstr "Deux colonnes"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.js:0
+msgid "Two options cannot have the same label."
+msgstr "Deux options ne peuvent pas avoir le même libellé."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Two options of a selection field cannot have the same label."
+msgstr ""
+"Deux options d'un champ de sélection ne peuvent pas avoir le même libellé."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Unknown element."
+msgstr "Élément inconnu."
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Unknown field %(field)s in %(path)s."
+msgstr "Champ inconnu %(field)s dans %(path)s."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/menu_editor_dialog.js:0
+msgid "Unknown model: %s"
+msgstr "Modèle inconnu : %s"
+
+#. module: expodo_studio
+#. odoo-python
+#: code:addons/expodo_studio/models/expodo_studio.py:0
+msgid "Unknown operation %s."
+msgstr "Opération inconnue %s."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Use"
+msgstr "Utilisez"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "Value entered by the user"
+msgstr "Valeur saisie par l'utilisateur"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/new_app_dialog.xml:0
+msgid ""
+"What one record of the application is called. If empty, the application name"
+" is used."
+msgstr ""
+"Comment s'appelle un enregistrement de l'application. Si ce champ est vide, "
+"le nom de l'application est utilisé."
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/form_canvas.js:0
+msgid "Widget"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Yes, hidden by default"
+msgstr "Oui, masquée par défaut"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "Yes, shown by default"
+msgstr "Oui, affichée par défaut"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "for the current record, for example"
+msgstr "pour l'enregistrement courant, par exemple"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid ""
+"for the current record.\n"
+"                        Examples:"
+msgstr "pour l'enregistrement courant. Exemples :"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/list_canvas.js:0
+msgid "optional, hidden"
+msgstr "optionnelle, masquée"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/editor/list_canvas.js:0
+msgid "optional, shown"
+msgstr "optionnelle, affichée"
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+#: code:addons/expodo_studio/static/src/editor/properties_panel.xml:0
+msgid "record.x_studio_quantity * 2"
+msgstr ""
+
+#. module: expodo_studio
+#. odoo-javascript
+#: code:addons/expodo_studio/static/src/dialogs/field_dialog.xml:0
+msgid "record.x_studio_quantity * record.x_studio_price"
+msgstr ""

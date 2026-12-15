@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.FieldDialog">
+        <Dialog title="this.title" size="'md'" contentClass="'o_es_field_dialog'">
+          <div t-on-keydown="this.onKeydown">
+            <div t-if="this.props.ttype !== 'related' and this.canCompute" class="btn-group btn-group-sm mb-3 o_es_field_mode" role="group">
+                <button type="button" class="btn o_es_mode_simple"
+                        t-att-class="this.state.mode === 'simple' ? 'btn-primary' : 'btn-outline-primary'"
+                        t-on-click="() => this.state.mode = 'simple'">Value entered by the user</button>
+                <button type="button" class="btn o_es_mode_computed"
+                        t-att-class="this.state.mode === 'computed' ? 'btn-primary' : 'btn-outline-primary'"
+                        t-on-click="() => this.state.mode = 'computed'">Computed (formula)</button>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="o_es_field_label">Label</label>
+                <input id="o_es_field_label" type="text" class="form-control o_es_field_label" t-model.proxy="this.state.label" t-ref="this.autofocusRef"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="o_es_field_name">Technical name</label>
+                <input id="o_es_field_name" type="text" class="form-control form-control-sm font-monospace o_es_field_name"
+                       t-att-value="this.technicalName" t-on-input="this.onNameInput"/>
+                <small class="text-muted">Must start with x_. Leave as is to use the suggestion.</small>
+            </div>
+
+            <t t-if="this.state.mode === 'simple'">
+                <div t-if="this.props.ttype === 'selection'" class="mb-3 o_es_field_options" t-ref="this.optionsRef">
+                    <label class="form-label">Options</label>
+                    <t t-foreach="this.state.options" t-as="option" t-key="option_index">
+                        <div class="input-group input-group-sm mb-1">
+                            <input type="text" class="form-control o_es_option_label" t-model.proxy="option.label"
+                                   t-attf-placeholder="Option {{option_index + 1}}"/>
+                            <button type="button" class="btn btn-outline-danger" title="Delete" t-on-click="() => this.removeOption(option_index)">
+                                <i class="oi" data-icon="delete"/>
+                            </button>
+                        </div>
+                    </t>
+                    <button type="button" class="btn btn-sm btn-link px-0 o_es_add_option" t-on-click="this.addOption">
+                        <i class="oi me-1" data-icon="add"/>Add an option
+                    </button>
+                </div>
+                <div t-if="this.props.ttype === 'many2one'" class="mb-3">
+                    <label class="form-label" for="o_es_field_relation">Related model</label>
+                    <input id="o_es_field_relation" type="text" class="form-control o_es_field_relation"
+                           list="o_es_models_list" t-model.proxy="this.state.relation" placeholder="Contact"/>
+                    <datalist id="o_es_models_list">
+                        <t t-foreach="this.models" t-as="m" t-key="m.model">
+                            <option t-att-value="m.label"/>
+                        </t>
+                    </datalist>
+                </div>
+                <label class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input o_es_field_required" t-model.proxy="this.state.required"/>
+                    <span class="form-check-label">Always required</span>
+                </label>
+            </t>
+
+            <t t-if="this.state.mode === 'computed'">
+                <div class="mb-3">
+                    <label class="form-label" for="o_es_field_expression">Formula</label>
+                    <input id="o_es_field_expression" type="text" class="form-control font-monospace o_es_field_expression"
+                           t-model.proxy="this.state.expression" placeholder="record.x_studio_quantity * record.x_studio_price"/>
+                    <small class="text-muted">
+                        Python expression evaluated for each record. Use <code t-out="'record'"/> for the current record.
+                        Examples: <code>record.x_studio_quantity * 2</code>, <code>(record.name or '').upper()</code>.
+                    </small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="o_es_field_depends">Dependencies</label>
+                    <input id="o_es_field_depends" type="text" class="form-control form-control-sm font-monospace o_es_field_depends"
+                           t-model.proxy="this.state.depends" placeholder="Detected automatically from the formula"/>
+                </div>
+            </t>
+
+            <t t-if="this.state.mode === 'related'">
+                <div class="mb-3 o_es_field_related">
+                    <label class="form-label">Field to show</label>
+                    <ModelFieldSelector resModel="this.props.model" path="this.state.related" readonly="false"
+                                        followRelation="true" filter.bind="this.filterRelated"
+                                        update.bind="this.onRelatedUpdate"/>
+                    <small class="text-muted d-block mt-1">
+                        Pick a relation then the field to show, for example the email of the customer.
+                    </small>
+                    <code t-if="this.state.related" class="small o_es_related_path" t-out="this.state.related"/>
+                </div>
+            </t>
+
+            <label t-if="this.state.mode !== 'simple'" class="form-check mb-3">
+                <input type="checkbox" class="form-check-input o_es_field_store" t-model.proxy="this.state.store"/>
+                <span class="form-check-label">Store in the database (allows sorting, grouping and searching)</span>
+            </label>
+
+            <div class="mb-1">
+                <label class="form-label" for="o_es_field_help">Help</label>
+                <textarea id="o_es_field_help" class="form-control form-control-sm" rows="2" t-model.proxy="this.state.help"/>
+            </div>
+            <div t-if="this.state.error" class="alert alert-warning mt-3 mb-0 o_es_field_error" t-out="this.state.error"/>
+          </div>
+
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary o_es_field_save" t-att-disabled="this.state.saving" t-on-click="this.save">Create</button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

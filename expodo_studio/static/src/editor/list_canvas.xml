@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.ListCanvas">
+        <div class="o_es_list_canvas">
+            <div class="o_es_list_scroll">
+                <table class="table table-sm mb-0 o_es_list_table">
+                    <thead>
+                        <tr>
+                            <th class="o_es_list_selector"><span class="o_es_checkbox"/></th>
+                            <t t-foreach="this.columns" t-as="node" t-key="node.key">
+                                <th t-att-class="this.nodeClass(node, 'o_es_column')"
+                                    t-att-data-field="node.attrs.name"
+                                    t-on-click.stop="() => this.editor.select(node)"
+                                    t-on-pointerdown="(ev) => this.onNodePointerDown(ev, node)"
+                                    t-att-data-es-drop="node.key" data-es-axis="x">
+                                    <span class="text-nowrap"><t t-out="this.columnLabel(node)"/></span>
+                                    <t t-call="expodo_studio.NodeBadges"/>
+                                    <small t-if="this.optionalLabel(node)" class="d-block fw-normal text-muted" t-out="this.optionalLabel(node)"/>
+                                </th>
+                            </t>
+                            <th t-attf-class="o_es_list_dropzone {{this.editor.dropClass(this.root)}}"
+                                t-att-data-es-drop="this.root.key" data-es-axis="inside">
+                                <i class="oi" data-icon="add"/>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="this.sampleRows" t-as="row" t-key="row">
+                            <tr>
+                                <td class="o_es_list_selector"><span class="o_es_checkbox"/></td>
+                                <t t-foreach="this.columns" t-as="node" t-key="node.key">
+                                    <td t-att-class="{'o_es_selected_cell': this.editor.isSelected(node)}">
+                                        <span t-if="this.fieldInfo(node).type === 'boolean'" class="o_es_checkbox"/>
+                                        <span t-else="" class="o_es_skeleton" t-attf-style="width: {{40 + ((row * 17 + node_index * 23) % 50)}}%;"/>
+                                    </td>
+                                </t>
+                                <td/>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <p t-if="!this.columns.length" class="text-muted p-3 mb-0">Drag fields here to add columns.</p>
+        </div>
+    </t>
+
+</templates>

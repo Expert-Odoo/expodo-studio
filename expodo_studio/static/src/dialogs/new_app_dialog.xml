@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.NewAppDialog">
+        <Dialog title.translate="New application" size="'md'" contentClass="'o_es_new_app_dialog'">
+            <div class="d-flex gap-4">
+                <div class="o_es_app_icon_preview flex-shrink-0" t-attf-style="background-color: {{this.state.color}};">
+                    <t t-out="this.letter"/>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="mb-3">
+                        <label class="form-label" for="o_es_app_name">Application name</label>
+                        <input id="o_es_app_name" type="text" class="form-control o_es_app_name" t-model.proxy="this.state.appName"
+                               t-on-input="() => this.state.error = ''" placeholder="Equipment"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="o_es_app_model">Name of a record</label>
+                        <input id="o_es_app_model" type="text" class="form-control o_es_app_model"
+                               t-model.proxy="this.state.modelName" placeholder="Machine"/>
+                        <small class="text-muted">What one record of the application is called. If empty, the application name is used.</small>
+                    </div>
+                    <label class="form-label">Color</label>
+                    <div class="d-flex flex-wrap gap-2 o_es_app_colors">
+                        <t t-foreach="this.colors" t-as="color" t-key="color">
+                            <button type="button" class="o_es_app_color" t-att-class="{active: color === this.state.color}"
+                                    t-att-title="color" t-attf-style="background-color: {{color}};"
+                                    t-on-click="() => this.state.color = color"/>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            <div t-if="this.state.error" class="alert alert-warning mt-3 mb-0 o_es_app_error" t-out="this.state.error"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary o_es_app_create" t-att-disabled="this.state.saving" t-on-click="this.create">Create the application</button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>
