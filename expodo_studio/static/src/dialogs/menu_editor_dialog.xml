@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.MenuItem">
+        <li class="o_es_menu_item">
+            <div t-attf-class="o_es_menu_row d-flex align-items-center gap-2 {{dropClass(item)}}"
+                 t-att-data-key="item.key"
+                 t-att-data-es-drop="item.key" data-es-axis="y3"
+                 t-on-pointerdown="(ev) => this.onPointerDown(ev, item)">
+                <i class="fa fa-arrows text-muted o_es_menu_handle" title="Drag to move"/>
+                <input type="text" class="form-control form-control-sm o_es_menu_name" t-model="item.name"/>
+                <small class="text-muted text-truncate o_es_menu_action" t-esc="item.action"/>
+                <button type="button" class="btn btn-sm btn-link text-danger o_es_menu_delete" title="Delete"
+                        t-on-click="() => this.removeMenu(item)">
+                    <i class="fa fa-trash"/>
+                </button>
+            </div>
+            <ul t-if="item.children.length" class="o_es_menu_list">
+                <t t-foreach="item.children" t-as="child" t-key="child.key">
+                    <t t-call="expodo_studio.MenuItem">
+                        <t t-set="item" t-value="child"/>
+                    </t>
+                </t>
+            </ul>
+        </li>
+    </t>
+
+    <t t-name="expodo_studio.MenuEditorDialog">
+        <Dialog title.translate="Edit menus" size="'lg'" contentClass="'o_es_menu_dialog'">
+            <t t-if="state.root">
+                <p class="text-muted small">
+                    Drag a menu above or below another one to reorder it, or onto its middle to put it inside.
+                    Menus created with Expodo Studio are deleted, the others are archived.
+                </p>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa fa-th-large text-primary"/>
+                    <input type="text" class="form-control fw-bold o_es_menu_app_name" t-model="state.root.name"/>
+                </div>
+                <ul class="o_es_menu_list o_es_menu_root">
+                    <t t-foreach="state.root.children" t-as="child" t-key="child.key">
+                        <t t-call="expodo_studio.MenuItem">
+                            <t t-set="item" t-value="child"/>
+                        </t>
+                    </t>
+                </ul>
+                <div class="card card-body mt-3 o_es_menu_new">
+                    <h6>New menu</h6>
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label small mb-1" for="o_es_new_menu_name">Name</label>
+                            <input id="o_es_new_menu_name" type="text" class="form-control form-control-sm o_es_new_menu_name" t-model="state.newName"/>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small mb-1" for="o_es_new_menu_model">Opens the model (optional)</label>
+                            <input id="o_es_new_menu_model" type="text" class="form-control form-control-sm o_es_new_menu_model"
+                                   list="o_es_menu_models" t-model="state.newModel" placeholder="Contact"/>
+                            <datalist id="o_es_menu_models">
+                                <t t-foreach="models" t-as="m" t-key="m.model">
+                                    <option t-att-value="m.label"/>
+                                </t>
+                            </datalist>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-sm btn-secondary w-100 o_es_new_menu_add" t-on-click="addMenu">
+                                <i class="fa fa-plus me-1"/>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </t>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary o_es_menu_save" t-att-disabled="state.saving" t-on-click="save">Save</button>
+                <button type="button" class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

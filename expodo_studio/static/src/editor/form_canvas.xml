@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.FormCanvas">
+        <div class="o_es_form_canvas">
+            <t t-call="expodo_studio.FormNode">
+                <t t-set="node" t-value="root"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="expodo_studio.FormChildren">
+        <t t-foreach="node.children" t-as="child" t-key="child.key">
+            <t t-call="expodo_studio.FormNode">
+                <t t-set="node" t-value="child"/>
+            </t>
+        </t>
+    </t>
+
+    <t t-name="expodo_studio.DropZone">
+        <div t-attf-class="o_es_dropzone {{editor.dropClass(node)}} {{node.children.length ? '' : 'o_es_dropzone_empty'}}"
+             t-att-data-target="node.key"
+             t-att-data-es-drop="node.key" data-es-axis="inside">
+            <span>Drop here</span>
+        </div>
+    </t>
+
+    <t t-name="expodo_studio.NodeBadges">
+        <span t-if="isRequired(node)" class="o_es_badge text-danger" title="Required">*</span>
+        <i t-if="isReadonly(node)" class="fa fa-lock o_es_badge" title="Read only"/>
+        <i t-if="hasCondition(node)" class="fa fa-code o_es_badge" title="Conditional display or behaviour"/>
+        <i t-if="isHidden(node)" class="fa fa-eye-slash o_es_badge" title="Hidden"/>
+    </t>
+
+    <t t-name="expodo_studio.FieldWidget">
+        <t t-set="info" t-value="fieldInfo(node)"/>
+        <t t-if="info.type === 'boolean'">
+            <span class="o_es_checkbox"/>
+        </t>
+        <t t-elif="isX2Many(node)">
+            <div class="o_es_x2many">
+                <i class="fa fa-table me-2"/><t t-esc="label(node)"/>
+            </div>
+        </t>
+        <t t-else="">
+            <div t-attf-class="o_es_input o_es_input_{{info.type}}">
+                <span class="o_es_placeholder text-truncate" t-esc="node.attrs.placeholder or ''"/>
+                <i t-if="info.type === 'many2one' or info.type === 'selection'" class="fa fa-caret-down ms-auto"/>
+                <i t-if="info.type === 'date' or info.type === 'datetime'" class="fa fa-calendar ms-auto"/>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="expodo_studio.FieldNode">
+        <div t-att-class="nodeClass(node, inGroup ? 'o_es_field o_es_group_row' : 'o_es_field o_es_field_block')"
+             t-att-data-field="node.attrs.name"
+             t-on-click.stop="() => editor.select(node)"
+             t-on-pointerdown="(ev) => this.onNodePointerDown(ev, node)"
+             t-att-data-es-drop="node.key" data-es-axis="y">
+            <t t-if="inGroup">
+                <div class="o_es_label">
+                    <t t-esc="label(node)"/><t t-call="expodo_studio.NodeBadges"/>
+                </div>
+                <div class="o_es_value"><t t-call="expodo_studio.FieldWidget"/></div>
+            </t>
+            <t t-else="">
+                <div class="o_es_field_caption small text-muted">
+                    <t t-esc="label(node)"/><t t-call="expodo_studio.NodeBadges"/>
+                </div>
+                <t t-call="expodo_studio.FieldWidget"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="expodo_studio.FormNode">
+        <t t-if="visible(node)">
+            <!-- form root -->
+            <t t-if="node.tag === 'form'">
+                <div class="o_es_form">
+                    <t t-call="expodo_studio.FormChildren"/>
+                    <t t-if="!node.children.some((c) => c.tag === 'sheet')">
+                        <t t-call="expodo_studio.DropZone"/>
+                    </t>
+                </div>
+            </t>
+            <t t-elif="node.tag === 'header'">
+                <div class="o_es_header d-flex flex-wrap align-items-center gap-2">
+                    <t t-call="expodo_studio.FormChildren"/>
+                </div>
+            </t>
+            <t t-elif="node.tag === 'sheet'">
+                <div class="o_es_sheet">
+                    <t t-call="expodo_studio.FormChildren"/>
+                    <t t-call="expodo_studio.DropZone"/>
+                </div>
+            </t>
+            <t t-elif="node.tag === 'field'">
+                <t t-call="expodo_studio.FieldNode">
+                    <t t-set="inGroup" t-value="node.parent and node.parent.tag === 'group'"/>
+                </t>
+            </t>
+            <t t-elif="node.tag === 'group'">
+                <div t-att-class="nodeClass(node, isLeafGroup(node) ? 'o_es_group' : 'o_es_group_outer')"
+                     t-att-data-name="node.attrs.name">
+                    <div class="o_es_group_handle"
+                         t-on-click.stop="() => editor.select(node)"
+                         t-on-pointerdown="(ev) => this.onNodePointerDown(ev, node)"
+                         t-att-data-es-drop="node.key" data-es-axis="y">
+                        <span class="o_es_group_title" t-if="node.attrs.string" t-esc="node.attrs.string"/>
+                        <span class="o_es_group_chip"><i class="fa fa-arrows me-1"/>Group<t t-call="expodo_studio.NodeBadges"/></span>
+                    </div>
+                    <t t-if="isLeafGroup(node)">
+                        <t t-call="expodo_studio.FormChildren"/>
+                        <t t-call="expodo_studio.DropZone"/>
+                    </t>
+                    <t t-else="">
+                        <div class="row g-3">
+                            <t t-foreach="node.children" t-as="child" t-key="child.key">
+                                <div t-if="visible(child)" t-att-class="child.tag === 'group' ? groupColumnClass(node) : 'col-12'">
+                                    <t t-call="expodo_studio.FormNode">
+                                        <t t-set="node" t-value="child"/>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </t>
+            <t t-elif="node.tag === 'notebook'">
+                <div t-att-class="nodeClass(node, 'o_es_notebook')">
+                    <ul class="nav nav-tabs">
+                        <t t-set="current" t-value="activePage(node)"/>
+                        <t t-foreach="notebookPages(node)" t-as="page" t-key="page.key">
+                            <li class="nav-item">
+                                <a href="#" t-att-class="'nav-link o_es_tab ' + (page === current ? 'active ' : '') + nodeClass(page)"
+                                   t-att-data-name="page.attrs.name"
+                                   t-on-click.prevent.stop="() => this.onTabClick(node, page)"
+                                   t-att-data-es-drop="page.key" data-es-axis="inside">
+                                    <t t-esc="page.attrs.string or page.attrs.name or 'Page'"/>
+                                </a>
+                            </li>
+                        </t>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link o_es_add_page" title="Add a tab"
+                               t-on-click.prevent.stop="() => this.addPage(node)">
+                                <i class="fa fa-plus"/>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="o_es_page" t-if="current">
+                        <t t-call="expodo_studio.FormChildren">
+                            <t t-set="node" t-value="current"/>
+                        </t>
+                        <t t-call="expodo_studio.DropZone">
+                            <t t-set="node" t-value="current"/>
+                        </t>
+                    </div>
+                </div>
+            </t>
+            <t t-elif="node.tag === 'separator'">
+                <div t-att-class="nodeClass(node, 'o_es_separator')"
+                     t-on-click.stop="() => editor.select(node)"
+                     t-on-pointerdown="(ev) => this.onNodePointerDown(ev, node)"
+                     t-att-data-es-drop="node.key" data-es-axis="y">
+                    <t t-esc="node.attrs.string or ''"/><t t-call="expodo_studio.NodeBadges"/>
+                </div>
+            </t>
+            <t t-elif="['button', 'label', 'widget', 'chatter'].includes(node.tag)">
+                <span t-att-class="nodeClass(node, 'o_es_element o_es_element_' + node.tag)"
+                      t-on-click.stop="() => editor.select(node)">
+                    <t t-esc="elementLabel(node)"/>
+                </span>
+            </t>
+            <t t-elif="['div', 'span', 'h1', 'h2', 'h3', 'h4', 'p', 'footer', 'main', 'section'].includes(node.tag)">
+                <div t-att-class="containerClass(node)">
+                    <t t-call="expodo_studio.FormChildren"/>
+                </div>
+            </t>
+        </t>
+    </t>
+
+</templates>

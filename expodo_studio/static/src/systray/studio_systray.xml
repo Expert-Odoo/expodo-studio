@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="expodo_studio.Systray">
+        <div class="o_expodo_studio_systray o-dropdown-item d-flex align-items-center">
+            <button type="button" class="o_nav_entry btn btn-link border-0 px-2"
+                    title="Expodo Studio: customize this screen"
+                    aria-label="Expodo Studio"
+                    t-on-click="onClick">
+                <i class="fa fa-paint-brush fa-lg" role="img"/>
+            </button>
+        </div>
+    </t>
+</templates>

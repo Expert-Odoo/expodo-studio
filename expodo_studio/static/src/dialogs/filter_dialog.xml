@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.FilterDialog">
+        <Dialog title="title" size="'lg'" contentClass="'o_es_filter_dialog'">
+            <div t-if="isGroupBy" class="mb-3">
+                <label class="form-label" for="o_es_groupby_field">Group records by</label>
+                <select id="o_es_groupby_field" class="form-select o_es_groupby_field" t-on-change="onFieldChange">
+                    <option value="">Choose a field...</option>
+                    <t t-foreach="groupableFields" t-as="f" t-key="f.name">
+                        <option t-att-value="f.name" t-att-selected="f.name === state.field"><t t-esc="f.string"/></option>
+                    </t>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="o_es_filter_label">Label</label>
+                <input id="o_es_filter_label" type="text" class="form-control o_es_filter_label" t-model="state.label"/>
+            </div>
+            <div t-if="!isGroupBy" class="mb-3 o_es_filter_domain">
+                <label class="form-label">Records to show</label>
+                <DomainSelector resModel="props.model" domain="state.domain" readonly="false"
+                                isDebugMode="!!env.debug" update.bind="onDomainUpdate"/>
+            </div>
+            <div t-if="state.error" class="alert alert-warning mb-0 o_es_filter_error" t-esc="state.error"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary o_es_filter_save" t-att-disabled="state.saving" t-on-click="save">Create</button>
+                <button type="button" class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

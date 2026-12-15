@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.PropertiesPanel">
+        <div class="o_es_properties">
+            <h5 class="mb-1 text-break o_es_properties_title" t-esc="title"/>
+            <div t-if="field" class="small text-muted mb-3">
+                <code t-esc="field.name"/> · <t t-esc="typeLabel"/>
+                <t t-if="field.relation"> · <t t-esc="field.relation"/></t>
+                <div t-if="fieldKind" class="o_es_field_kind" t-esc="fieldKind"/>
+            </div>
+            <div t-elif="node.attrs.name" class="small text-muted mb-3"><code t-esc="node.attrs.name"/></div>
+
+            <h6 class="o_es_section_title">In this view</h6>
+            <div t-if="hasLabel" class="mb-2">
+                <label class="form-label small mb-1">Label</label>
+                <input type="text" class="form-control form-control-sm o_es_prop_string"
+                       t-att-placeholder="field ? field.string : ''"
+                       t-model="state.string"
+                       t-on-change="() => this.saveAttr('string', state.string)"/>
+            </div>
+            <t t-if="node.tag === 'field' and !isSearch">
+                <div class="mb-2">
+                    <label class="form-label small mb-1">Tooltip</label>
+                    <textarea class="form-control form-control-sm o_es_prop_help" rows="2"
+                              t-model="state.help"
+                              t-on-change="() => this.saveAttr('help', state.help)"/>
+                </div>
+                <div t-if="!isList" class="mb-2">
+                    <label class="form-label small mb-1">Placeholder</label>
+                    <input type="text" class="form-control form-control-sm o_es_prop_placeholder"
+                           t-model="state.placeholder"
+                           t-on-change="() => this.saveAttr('placeholder', state.placeholder)"/>
+                </div>
+                <label class="form-check">
+                    <input type="checkbox" class="form-check-input o_es_prop_required"
+                           t-att-checked="flag('required')"
+                           t-att-disabled="isFieldAlwaysRequired()"
+                           t-on-change="(ev) => this.onToggle('required', ev)"/>
+                    <span class="form-check-label">Required</span>
+                    <small t-if="condition('required')" class="d-block text-muted">Condition: <code t-esc="condition('required')"/></small>
+                </label>
+                <label class="form-check">
+                    <input type="checkbox" class="form-check-input o_es_prop_readonly"
+                           t-att-checked="flag('readonly')"
+                           t-on-change="(ev) => this.onToggle('readonly', ev)"/>
+                    <span class="form-check-label">Read only</span>
+                    <small t-if="condition('readonly')" class="d-block text-muted">Condition: <code t-esc="condition('readonly')"/></small>
+                </label>
+            </t>
+            <label t-if="!['form', 'list', 'search', 'sheet'].includes(node.tag)" class="form-check">
+                <input type="checkbox" class="form-check-input o_es_prop_invisible"
+                       t-att-checked="flag(hiddenAttr)"
+                       t-on-change="(ev) => this.onToggle(hiddenAttr, ev)"/>
+                <span class="form-check-label">Hidden</span>
+                <small t-if="condition(hiddenAttr)" class="d-block text-muted">Condition: <code t-esc="condition(hiddenAttr)"/></small>
+            </label>
+            <div t-if="isList and node.tag === 'field'" class="mb-2 mt-2">
+                <label class="form-label small mb-1">Optional column</label>
+                <select class="form-select form-select-sm o_es_prop_optional" t-on-change="onOptionalChange">
+                    <option value="" t-att-selected="!node.attrs.optional">No</option>
+                    <option value="show" t-att-selected="node.attrs.optional === 'show'">Yes, shown by default</option>
+                    <option value="hide" t-att-selected="node.attrs.optional === 'hide'">Yes, hidden by default</option>
+                </select>
+            </div>
+            <div t-if="isFilter" class="mb-2 mt-2">
+                <label class="form-label small mb-1">Domain</label>
+                <code class="d-block small mb-1 text-break o_es_prop_domain" t-esc="node.attrs.domain or '[]'"/>
+                <button type="button" class="btn btn-sm btn-secondary o_es_edit_domain" t-on-click="editDomain">
+                    <i class="fa fa-filter me-1"/>Edit the domain
+                </button>
+            </div>
+            <div t-if="isGroupBy" class="small text-muted mb-2">
+                Grouping: <code t-esc="node.attrs.context"/>
+            </div>
+            <button t-if="canRemove" type="button" class="btn btn-sm btn-outline-danger mt-2 o_es_remove" t-on-click="remove">
+                <i class="fa fa-eye-slash me-1"/>Remove from the view
+            </button>
+
+            <t t-if="field">
+                <hr/>
+                <h6 class="o_es_section_title">Field definition</h6>
+                <t t-if="canEditDefinition">
+                    <div class="mb-2">
+                        <label class="form-label small mb-1">Field label</label>
+                        <input type="text" class="form-control form-control-sm o_es_def_label" t-model="state.fieldLabel"/>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small mb-1">Help</label>
+                        <textarea class="form-control form-control-sm o_es_def_help" rows="2" t-model="state.fieldHelp"/>
+                    </div>
+                    <t t-if="field.computed">
+                        <div class="mb-2">
+                            <label class="form-label small mb-1">Formula</label>
+                            <input type="text" class="form-control form-control-sm font-monospace o_es_def_expression" t-model="state.expression"/>
+                            <small class="text-muted">Use <code t-esc="'record'"/> for the current record, for example <code>record.x_studio_quantity * 2</code>.</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small mb-1">Dependencies</label>
+                            <input type="text" class="form-control form-control-sm font-monospace o_es_def_depends" t-model="state.depends"
+                                   placeholder="Detected automatically"/>
+                        </div>
+                    </t>
+                    <label t-else="" class="form-check">
+                        <input type="checkbox" class="form-check-input o_es_def_required" t-model="state.fieldRequired"/>
+                        <span class="form-check-label">Always required</span>
+                    </label>
+                    <div t-if="field.type === 'selection' and !field.computed" class="mb-2 o_es_def_options" t-ref="options">
+                        <label class="form-label small mb-1">Options</label>
+                        <t t-foreach="state.options" t-as="option" t-key="option_index">
+                            <div class="input-group input-group-sm mb-1">
+                                <input type="text" class="form-control o_es_option_label" t-model="option.label"/>
+                                <button type="button" class="btn btn-outline-secondary" title="Move up" t-on-click="() => this.moveOption(option_index, -1)"><i class="fa fa-arrow-up"/></button>
+                                <button type="button" class="btn btn-outline-secondary" title="Move down" t-on-click="() => this.moveOption(option_index, 1)"><i class="fa fa-arrow-down"/></button>
+                                <button type="button" class="btn btn-outline-danger" title="Delete" t-on-click="() => this.removeOption(option_index)"><i class="fa fa-trash"/></button>
+                            </div>
+                        </t>
+                        <button type="button" class="btn btn-sm btn-link px-0 o_es_add_option" t-on-click="addOption">
+                            <i class="fa fa-plus me-1"/>Add an option
+                        </button>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-primary mt-2 o_es_save_field" t-on-click="saveField">
+                        Save the field
+                    </button>
+                </t>
+                <p t-elif="field.related" class="small text-muted">
+                    A related field shows the value of another field, its definition follows the source field.
+                </p>
+                <p t-else="" class="small text-muted">
+                    Standard field: its definition cannot be changed, but its display in this view can.
+                </p>
+            </t>
+        </div>
+    </t>
+
+</templates>

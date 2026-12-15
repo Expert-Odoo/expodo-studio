@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="expodo_studio.SearchItem">
+        <div t-att-class="nodeClass(node, 'o_es_search_item d-flex align-items-center')"
+             t-att-data-name="node.attrs.name"
+             t-on-click.stop="() => editor.select(node)"
+             t-on-pointerdown="(ev) => this.onNodePointerDown(ev, node)"
+             t-att-data-es-drop="node.key" data-es-axis="y">
+            <i class="fa fa-arrows text-muted me-2"/>
+            <span class="text-truncate" t-esc="node.tag === 'field' ? label(node) : filterLabel(node)"/>
+            <t t-call="expodo_studio.NodeBadges"/>
+        </div>
+    </t>
+
+    <t t-name="expodo_studio.SearchSection">
+        <div class="col-lg-4">
+            <div t-attf-class="card h-100 o_es_search_section o_es_search_{{section}} {{sectionDropClass(section)}}"
+                 t-attf-data-es-drop="section_{{section}}">
+                <div class="card-header d-flex align-items-center">
+                    <i t-attf-class="fa {{icon}} me-2"/><strong t-esc="title"/>
+                    <button t-if="section !== 'fields'" type="button"
+                            t-attf-class="btn btn-sm btn-link ms-auto o_es_add_{{section}}"
+                            t-on-click="() => this.addFilter(section === 'groupby' ? 'groupby' : 'filter')">
+                        <i class="fa fa-plus me-1"/>Add
+                    </button>
+                </div>
+                <div class="card-body p-2">
+                    <t t-foreach="nodesOf(section)" t-as="node" t-key="node.key">
+                        <t t-call="expodo_studio.SearchItem"/>
+                    </t>
+                    <p class="small text-muted mb-0 mt-2" t-esc="hint"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="expodo_studio.SearchCanvas">
+        <div class="o_es_search_canvas">
+            <div class="o_es_searchbar mb-3">
+                <i class="fa fa-search me-2"/><span class="text-muted">Search...</span>
+            </div>
+            <div class="row g-3">
+                <t t-call="expodo_studio.SearchSection">
+                    <t t-set="section" t-value="'fields'"/>
+                    <t t-set="icon" t-value="'fa-search'"/>
+                    <t t-set="title">Searched fields</t>
+                    <t t-set="hint">Drag an existing field here to search in it.</t>
+                </t>
+                <t t-call="expodo_studio.SearchSection">
+                    <t t-set="section" t-value="'filters'"/>
+                    <t t-set="icon" t-value="'fa-filter'"/>
+                    <t t-set="title">Filters</t>
+                    <t t-set="hint">Click Add to create a filter on a condition.</t>
+                </t>
+                <t t-call="expodo_studio.SearchSection">
+                    <t t-set="section" t-value="'groupby'"/>
+                    <t t-set="icon" t-value="'fa-bars'"/>
+                    <t t-set="title">Group by</t>
+                    <t t-set="hint">Drag a stored field here, or click Add.</t>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>
